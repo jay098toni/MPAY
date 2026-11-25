@@ -1,0 +1,7 @@
+/node_modules
+/.next
+/.mpay-preview
+/.env*
+!/.env.example
+*.tsbuildinfo
+next-env.d.ts
