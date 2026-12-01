@@ -1,4 +1,5 @@
 import { connect, migrate } from '../lib/db';
+import { recoverAdmin } from '../lib/admin-recovery';
 import { seedFixtures } from '../lib/demo';
 
 async function main() {
@@ -19,6 +20,10 @@ async function main() {
     await migrate(db);
     if (process.argv.includes('--seed'))
       await seedFixtures(db, process.env.MPAY_FIXTURE_PASSWORD);
+    if (process.env.MPAY_ADMIN_RECOVERY === 'true') {
+      const result = await recoverAdmin(db, process.env.MPAY_FIXTURE_PASSWORD);
+      console.log('MPAY administrator ' + result + ' successfully.');
+    }
     console.log('MPAY database setup complete.');
   } finally {
     await db.close();
